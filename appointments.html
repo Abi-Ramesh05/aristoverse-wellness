@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointments - Aristoverse Wellness | Precision Health & Biomastery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    
+    <style>
+        /* ===== CSS VARIABLES - CONSISTENT WITH INDEX.HTML ===== */
+        :root {
+            /* Blue Color Palette - Consistent with index.html */
+            --primary: #1e6bb8;      /* Vibrant blue */
+            --secondary: #2c82c9;    /* Medium blue */
+            --accent: #3a99db;       /* Light blue */
+            --accent-light: #5bb0e8; /* Very light blue */
+            --dark: #0d3b66;         /* Dark blue for hero */
+            --darker: #082947;       /* Very dark blue */
+            
+            /* Background Colors */
+            --light: #ffffff;        /* White background */
+            --lighter: #f8fbff;      /* Very light blue background */
+            --gray: #e6f2ff;         /* Light blue tint */
+            --gray-medium: #cce5ff;  /* Medium blue-gray */
+            --gray-dark: #99ccff;    /* Steel blue */
+            --section-light: #f0f8ff; /* Alice blue */
+            --section-medium: #e6f7ff; /* Light blue background */
+            
+            /* Text Colors */
+            --text-dark: #1a3650;
+            --text-muted: #4a6572;
+            --text-light: #ffffff;
+            
+            /* Typography */
+            --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-heading: 'Segoe UI', Arial, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 4rem;
+            --space-xxxl: 6rem;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(30, 107, 184, 0.1);
+            --shadow-md: 0 4px 12px rgba(30, 107, 184, 0.15);
+            --shadow-lg: 0 10px 20px rgba(30, 107, 184, 0.2);
+            --shadow-xl: 0 20px 30px rgba(30, 107, 184, 0.25);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light);
+            font-size: 16px;
+            font-weight: 400;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-top: var(--space-lg);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        h4 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: var(--space-sm);
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-sm);
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-sm { margin-bottom: var(--space-sm); }
+        .mb-md { margin-bottom: var(--space-md); }
+        .mb-lg { margin-bottom: var(--space-lg); }
+        .mb-xl { margin-bottom: var(--space-xl); }
+
+        .mt-sm { margin-top: var(--space-sm); }
+        .mt-md { margin-top: var(--space-md); }
+        .mt-lg { margin-top: var(--space-lg); }
+        .mt-xl { margin-top: var(--space-xl); }
+
+        /* ===== BUTTONS - CONSISTENT WITH INDEX.HTML ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            color: white;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+
+        .btn-light:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        /* ===== IMPROVED HEADER & NAVIGATION - CONSISTENT WITH INDEX.HTML ===== */
+        header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            flex-wrap: nowrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 1px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            flex-wrap: nowrap;
+            margin: 0;
+            padding: 0;
+            gap: 1.2rem;
+        }
+
+        nav ul li {
+            white-space: nowrap;
+            position: relative;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--text-dark);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        nav ul li a i {
+            font-size: 0.9rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition-normal);
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 80%;
+        }
+
+        nav ul li:last-child {
+            margin-left: var(--space-md);
+        }
+
+        nav ul li:last-child a {
+            white-space: nowrap;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius-md);
+        }
+
+        nav ul li:last-child a:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        nav ul li:last-child a::after {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            padding: var(--space-xs);
+        }
+
+        /* ===== PAGE HERO - CONSISTENT WITH INDEX.HTML ===== */
+        .page-hero {
+            background: 
+                linear-gradient(135deg, rgba(13, 59, 102, 0.85) 0%, rgba(8, 41, 71, 0.90) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.1"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%235bb0e8"/><stop offset="100%" stop-color="%231e6bb8"/></linearGradient></defs><path fill="url(%23grad)" d="M0,0h1200v800H0V0z"/><circle cx="200" cy="200" r="80" fill="%233a99db" opacity="0.3"/><circle cx="1000" cy="600" r="120" fill="%232c82c9" opacity="0.2"/><polygon points="800,100 950,150 900,300" fill="%235bb0e8" opacity="0.4"/></svg>'),
+                url('image.jpg');
+            background-size: cover, cover, cover;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            padding: 80px 0 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: calc(60vh - 80px);
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(91, 176, 232, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 153, 219, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(44, 130, 201, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: var(--space-md);
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-lg);
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ===== PROCESS STEPS ===== */
+        .process-steps {
+            padding: var(--space-xxl) 0;
+            background: var(--section-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header h2 {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .step {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            position: relative;
+            border: 1px solid var(--gray);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto var(--space-md);
+        }
+
+        .step h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .step ul {
+            text-align: left;
+            margin-top: var(--space-md);
+            padding-left: var(--space-md);
+        }
+
+        .step li {
+            margin-bottom: var(--space-xs);
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .step li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing-section {
+            padding: var(--space-xxl) 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .pricing-card {
+            background: var(--section-light);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            position: relative;
+            transition: var(--transition-normal);
+            border: 2px solid transparent;
+            border: 1px solid var(--gray);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--text-light);
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: var(--space-md) 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: var(--space-lg) 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            margin-bottom: var(--space-sm);
+            padding-left: var(--space-md);
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .pricing-card li:before {
+            content: "✓";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* ===== BOOKING OPTIONS ===== */
+        .booking-options {
+            padding: var(--space-xxl) 0;
+            background: var(--section-light);
+        }
+
+        .booking-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .booking-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray);
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .booking-card h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .booking-card p {
+            margin-bottom: var(--space-lg);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FAQ PREVIEW ===== */
+        .faq-preview {
+            padding: var(--space-xxl) 0;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--section-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray);
+            margin-bottom: var(--space-md);
+            overflow: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-question {
+            padding: var(--space-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: var(--transition-normal);
+        }
+
+        .faq-question:hover {
+            background: var(--section-light);
+        }
+
+        .faq-question h4 {
+            color: var(--primary);
+            margin: 0;
+            flex: 1;
+        }
+
+        .faq-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+            transition: var(--transition-normal);
+        }
+
+        .faq-answer {
+            padding: 0 var(--space-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition-normal);
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 var(--space-lg) var(--space-lg);
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* ===== CTA SECTION - CONSISTENT WITH INDEX.HTML ===== */
+        .cta-section {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .cta-section p {
+            margin-bottom: var(--space-lg);
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: white;
+        }
+
+        /* ===== FOOTER - CONSISTENT WITH INDEX.HTML ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .footer-logo-main {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo-subtitle {
+            font-size: 0.65rem;
+            color: var(--accent-light);
+            font-weight: 500;
+            margin-top: 1px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition-normal);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--space-md);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .booking-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .page-hero {
+                padding: var(--space-xxl) 0 0 0;
+                min-height: calc(50vh - 80px);
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo-main {
+                font-size: 1.6rem;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            nav {
+                width: 100%;
+                order: 3;
+                margin-top: var(--space-sm);
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            nav ul li {
+                margin: 0;
+                margin-bottom: var(--space-xs);
+            }
+            
+            nav ul li a {
+                display: flex;
+                padding: var(--space-sm);
+                text-align: left;
+            }
+            
+            nav ul li:last-child {
+                margin-left: 0;
+                margin-top: var(--space-sm);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-logo {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .page-hero {
+                padding: var(--space-xl) 0 0 0;
+                min-height: calc(40vh - 80px);
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .logo-text {
+                align-items: flex-start;
+            }
+            
+            .pricing-card,
+            .booking-card,
+            .step {
+                padding: var(--space-lg);
+            }
+            
+            .faq-question {
+                padding: var(--space-md);
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Aristoverse Wellness" class="logo-img">
+                    <div class="logo-text">
+                        <div class="logo-main">ARISTOVERSE</div>
+                        <div class="logo-subtitle">Infinite Possibilities. Intelligent Wellness.</div>
+                    </div>
+                </div>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="services.html"><i class="fas fa-brain"></i> Services</a></li>
+                        <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                        <li><a href="appointments.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                        <li><a href="upload.html"><i class="fas fa-cloud-upload-alt"></i> Uploads</a></li>
+                        <li><a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20a%20free%20consultation" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Book Consultation</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1 class="fade-in">Book Your Wellness Journey</h1>
+                <p class="fade-in delay-1">Start your personalized wellness transformation with our structured consultation process</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Steps -->
+    <section class="process-steps">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Personalized Wellness Journey</h2>
+                <p>A structured 4-step process designed for optimal results and continuous improvement</p>
+            </div>
+            <div class="steps-container">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Intake & Assessment</h3>
+                    <p>Complete our comprehensive health questionnaire and share any existing health data</p>
+                    <ul>
+                        <li>Health & Lifestyle Questionnaire</li>
+                        <li>Biometric Data Collection</li>
+                        <li>AI-Powered Health Analysis</li>
+                        <li>Personalized Health Profile</li>
+                    </ul>
+                </div>
+                <div class="step fade-in delay-1">
+                    <div class="step-number">2</div>
+                    <h3>Live Expert Session</h3>
+                    <p>60-minute deep-dive consultation with our wellness experts</p>
+                    <ul>
+                        <li>Personal Connection & Goal Setting</li>
+                        <li>In-Depth Health Analysis</li>
+                        <li>AI-Driven Insights Integration</li>
+                        <li>Collaborative Strategy Development</li>
+                    </ul>
+                </div>
+                <div class="step fade-in delay-2">
+                    <div class="step-number">3</div>
+                    <h3>Personalized Protocol</h3>
+                    <p>Receive your comprehensive wellness report with customized recommendations</p>
+                    <ul>
+                        <li>Personalized Supplement Protocol</li>
+                        <li>Lifestyle & Dietary Recommendations</li>
+                        <li>Trackable Goals & Metrics</li>
+                        <li>Scientific Evidence & Citations</li>
+                    </ul>
+                </div>
+                <div class="step fade-in delay-3">
+                    <div class="step-number">4</div>
+                    <h3>Ongoing Support</h3>
+                    <p>Continuous monitoring, follow-up sessions, and protocol adjustments</p>
+                    <ul>
+                        <li>Regular Follow-up Sessions</li>
+                        <li>Continuous AI Monitoring</li>
+                        <li>Protocol Optimization</li>
+                        <li>24/7 WhatsApp Support Access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Investment in Your Wellness</h2>
+                <p>Choose the program that best fits your wellness goals and budget</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3>Initial Consultation Package</h3>
+                    <div class="price">₹15,000 - ₹25,000</div>
+                    <ul>
+                        <li>Comprehensive Intake Analysis</li>
+                        <li>60-minute Deep-Dive Session</li>
+                        <li>AI HealthStack Analysis</li>
+                        <li>Personalized Wellness Report</li>
+                        <li>Custom Supplement Protocol</li>
+                        <li>30-day Support Access</li>
+                    </ul>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20an%20Initial%20Consultation%20Package" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Book Now</a>
+                </div>
+                <div class="pricing-card featured fade-in delay-1">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3>3-Month Wellness Program</h3>
+                    <div class="price">₹5,000 - ₹10,000/month</div>
+                    <ul>
+                        <li>Everything in Initial Package</li>
+                        <li>Monthly Follow-up Sessions</li>
+                        <li>Continuous AI Monitoring</li>
+                        <li>Protocol Adjustments</li>
+                        <li>WhatsApp Support Access</li>
+                        <li>Progress Tracking & Reports</li>
+                        <li>Supplement Refill Management</li>
+                    </ul>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'm%20interested%20in%20the%203-Month%20Wellness%20Program" class="btn btn-large btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Start Program</a>
+                </div>
+                <div class="pricing-card fade-in delay-2">
+                    <h3>Free Discovery Call</h3>
+                    <div class="price">Free</div>
+                    <ul>
+                        <li>15-minute Introductory Call</li>
+                        <li>Service Overview</li>
+                        <li>Goal Alignment</li>
+                        <li>Program Recommendations</li>
+                        <li>No Obligation</li>
+                        <li>Personalized Next Steps</li>
+                    </ul>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20schedule%20a%20free%2015-minute%20discovery%20call" class="btn" target="_blank"><i class="fas fa-phone"></i> Book Free Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Options -->
+    <section class="booking-options">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ready to Begin Your Transformation?</h2>
+                <p>Choose the booking option that works best for you</p>
+            </div>
+            <div class="booking-cards">
+                <div class="booking-card fade-in">
+                    <h3>Free Discovery Call</h3>
+                    <p>15-minute no-obligation consultation to understand your needs and how we can help transform your wellness journey</p>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20a%20free%2015-minute%20discovery%20call" class="btn" target="_blank"><i class="fas fa-phone"></i> Book Free Call</a>
+                </div>
+                <div class="booking-card fade-in delay-1">
+                    <h3>Comprehensive Consultation</h3>
+                    <p>Full 60-minute deep-dive session with complete health analysis, AI-driven insights, and personalized protocol development</p>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20a%20Comprehensive%20Consultation" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Book Consultation</a>
+                </div>
+                <div class="booking-card fade-in delay-2">
+                    <h3>Have Questions First?</h3>
+                    <p>Chat with our wellness concierge to get answers and guidance before booking your consultation</p>
+                    <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I%20have%20some%20questions%20before%20booking%20a%20consultation" class="btn" target="_blank"><i class="fas fa-question-circle"></i> Ask Questions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Preview -->
+    <section class="faq-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Common Questions</h2>
+                <p>Get answers to frequently asked questions about our consultation process</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <h4>How soon will I see results?</h4>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most clients notice improvements in sleep, energy, and mental clarity within 2-4 weeks, with significant changes occurring by 3 months. Complex conditions may take longer, but we track progress continuously.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-1">
+                    <div class="faq-question">
+                        <h4>Do I need lab tests to start?</h4>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While helpful for personalization, lab tests are not required to begin. We can work with the information you provide and recommend specific tests if they would meaningfully enhance your protocol.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-2">
+                    <div class="faq-question">
+                        <h4>Can I use insurance?</h4>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We are a wellness service and do not directly bill insurance, but we can provide detailed documentation and superbills for you to submit to your insurance provider for potential reimbursement.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-3">
+                    <div class="faq-question">
+                        <h4>What's your cancellation policy?</h4>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer flexible rescheduling with 24-hour notice. For cancellations, we provide full refunds if cancelled more than 48 hours before your appointment, and partial refunds within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-lg">
+                <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="fade-in">Begin Your Wellness Transformation Today</h2>
+                <p class="fade-in delay-1">Take the first step toward optimized health with our science-backed, personalized approach</p>
+                <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20a%20free%2015-minute%20consultation" class="btn btn-large btn-light fade-in delay-2" target="_blank">
+                    <i class="fas fa-play-circle"></i> Start Your Journey Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Aristoverse Wellness" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            <div class="footer-logo-main">ARISTOVERSE</div>
+                            <div class="footer-logo-subtitle">Infinite Possibilities. Intelligent Wellness.</div>
+                        </div>
+                    </div>
+                    <p>Precision health through biomastery, neuroscience, and AI-driven personalization.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="services.html"><i class="fas fa-brain"></i> Services</a></li>
+                        <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                        <li><a href="upload.html"><i class="fas fa-cloud-upload-alt"></i> Uploads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 98945 95035</p>
+                    <p><i class="fas fa-envelope"></i> Email: Support@Aristoverse.org</p>
+                    <p><i class="fas fa-clock"></i> Hours: Mon-Fri 9AM-6PM IST</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aristoverse Wellness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            this.textContent = nav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check
+        fadeInOnScroll();
+
+        // Pricing card interactions
+        const pricingCards = document.querySelectorAll('.pricing-card');
+        pricingCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('featured')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // FAQ Dropdown Functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current FAQ item
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

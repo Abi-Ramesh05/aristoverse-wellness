@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Reports - Aristoverse Wellness | Precision Health & Biomastery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS VARIABLES - CONSISTENT WITH INDEX.HTML ===== */
+        :root {
+            /* Blue Color Palette - Consistent with index.html */
+            --primary: #1e6bb8;      /* Vibrant blue */
+            --secondary: #2c82c9;    /* Medium blue */
+            --accent: #3a99db;       /* Light blue */
+            --accent-light: #5bb0e8; /* Very light blue */
+            --dark: #0d3b66;         /* Dark blue for hero */
+            --darker: #082947;       /* Very dark blue */
+            
+            /* Background Colors */
+            --light: #ffffff;        /* White background */
+            --lighter: #f8fbff;      /* Very light blue background */
+            --gray: #e6f2ff;         /* Light blue tint */
+            --gray-medium: #cce5ff;  /* Medium blue-gray */
+            --gray-dark: #99ccff;    /* Steel blue */
+            --section-light: #f0f8ff; /* Alice blue */
+            --section-medium: #e6f7ff; /* Light blue background */
+            
+            /* Text Colors */
+            --text-dark: #1a3650;
+            --text-muted: #4a6572;
+            --text-light: #ffffff;
+            
+            /* Typography */
+            --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-heading: 'Segoe UI', Arial, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 4rem;
+            --space-xxxl: 6rem;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(30, 107, 184, 0.1);
+            --shadow-md: 0 4px 12px rgba(30, 107, 184, 0.15);
+            --shadow-lg: 0 10px 20px rgba(30, 107, 184, 0.2);
+            --shadow-xl: 0 20px 30px rgba(30, 107, 184, 0.25);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light);
+            font-size: 16px;
+            font-weight: 400;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-top: var(--space-lg);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        h4 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: var(--space-sm);
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-sm);
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-sm { margin-bottom: var(--space-sm); }
+        .mb-md { margin-bottom: var(--space-md); }
+        .mb-lg { margin-bottom: var(--space-lg); }
+        .mb-xl { margin-bottom: var(--space-xl); }
+
+        .mt-sm { margin-top: var(--space-sm); }
+        .mt-md { margin-top: var(--space-md); }
+        .mt-lg { margin-top: var(--space-lg); }
+        .mt-xl { margin-top: var(--space-xl); }
+
+        /* ===== BUTTONS - CONSISTENT WITH INDEX.HTML ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            color: white;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+
+        .btn-light:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        /* ===== IMPROVED HEADER & NAVIGATION - CONSISTENT WITH INDEX.HTML ===== */
+        header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            flex-wrap: nowrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            flex-wrap: nowrap;
+            margin: 0;
+            padding: 0;
+            gap: 1.2rem;
+        }
+
+        nav ul li {
+            white-space: nowrap;
+            position: relative;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--text-dark);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        nav ul li a i {
+            font-size: 0.9rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition-normal);
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 80%;
+        }
+
+        nav ul li:last-child {
+            margin-left: var(--space-md);
+        }
+
+        nav ul li:last-child a {
+            white-space: nowrap;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius-md);
+        }
+
+        nav ul li:last-child a:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        nav ul li:last-child a::after {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            padding: var(--space-xs);
+        }
+
+        /* ===== PAGE HERO - ENHANCED ===== */
+        .page-hero {
+            background: 
+                linear-gradient(135deg, rgba(13, 59, 102, 0.85) 0%, rgba(8, 41, 71, 0.90) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.1"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%235bb0e8"/><stop offset="100%" stop-color="%231e6bb8"/></linearGradient></defs><path fill="url(%23grad)" d="M0,0h1200v800H0V0z"/><circle cx="200" cy="200" r="80" fill="%233a99db" opacity="0.3"/><circle cx="1000" cy="600" r="120" fill="%232c82c9" opacity="0.2"/><polygon points="800,100 950,150 900,300" fill="%235bb0e8" opacity="0.4"/></svg>'),
+                url('image.jpg');
+            background-size: cover, cover, cover;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            padding: 80px 0 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: calc(60vh - 80px);
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(91, 176, 232, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 153, 219, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(44, 130, 201, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: var(--space-md);
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-lg);
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ===== UPLOAD SECTION - IMPROVED ===== */
+        .upload-section {
+            padding: var(--space-xxl) 0;
+            background: var(--section-light);
+            position: relative;
+        }
+
+        .upload-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+        }
+
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header h2 {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .upload-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .upload-instructions {
+            margin-bottom: var(--space-lg);
+        }
+
+        .upload-instructions h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-instructions h3 i {
+            color: var(--accent);
+        }
+
+        .upload-instructions ul {
+            padding-left: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .upload-instructions li {
+            margin-bottom: var(--space-xs);
+            position: relative;
+            color: var(--text-muted);
+            padding-left: var(--space-sm);
+        }
+
+        .upload-instructions li::before {
+            content: '▸';
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .upload-form {
+            margin-top: var(--space-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--gray-medium);
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(58, 153, 219, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin-bottom: var(--space-md);
+            transition: var(--transition-normal);
+            cursor: pointer;
+            background: var(--section-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload-area:hover {
+            background-color: var(--lighter);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .file-upload-area.dragover {
+            background-color: var(--accent-light);
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .file-upload-area i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+            transition: var(--transition-normal);
+        }
+
+        .file-upload-area:hover i {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .file-upload-area p {
+            margin-bottom: var(--space-sm);
+        }
+
+        .text-small {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-list {
+            margin-top: var(--space-md);
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md);
+            background: var(--section-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-sm);
+            border: 1px solid var(--gray);
+            transition: var(--transition-normal);
+        }
+
+        .file-item:hover {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transform: translateX(5px);
+        }
+
+        .file-item .file-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-item .file-name i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .file-item .file-size {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .file-item .file-remove {
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .file-item .file-remove:hover {
+            color: var(--primary);
+            background: var(--gray);
+        }
+
+        .upload-progress {
+            margin-top: var(--space-md);
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--gray);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: var(--space-xs);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== SUPPORTED REPORTS - IMPROVED ===== */
+        .supported-reports {
+            padding: var(--space-xxl) 0;
+            background: white;
+            position: relative;
+        }
+
+        .supported-reports::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+            align-items: start;
+        }
+
+        .report-type {
+            background: var(--section-light);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-type::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition-normal);
+        }
+
+        .report-type:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+
+        .report-type:hover::before {
+            transform: scaleX(1);
+        }
+
+        .report-type i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+            transition: var(--transition-normal);
+        }
+
+        .report-type:hover i {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+
+        .report-type h4 {
+            color: var(--primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .report-type p {
+            flex-grow: 1;
+        }
+
+        /* ===== PRIVACY SECTION - IMPROVED ===== */
+        .privacy-section {
+            padding: var(--space-xxl) 0;
+            background: var(--section-light);
+            position: relative;
+        }
+
+        .privacy-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+        }
+
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .privacy-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+            align-items: start;
+        }
+
+        .privacy-point {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privacy-point::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition-normal);
+        }
+
+        .privacy-point:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+
+        .privacy-point:hover::before {
+            transform: scaleX(1);
+        }
+
+        .privacy-point i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+            transition: var(--transition-normal);
+        }
+
+        .privacy-point:hover i {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+
+        .privacy-point h4 {
+            color: var(--primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .privacy-point p {
+            flex-grow: 1;
+        }
+
+        /* ===== CTA SECTION - ENHANCED ===== */
+        .cta-section {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.1"><circle cx="100" cy="100" r="60" fill="%23ffffff"/><circle cx="900" cy="300" r="80" fill="%23ffffff"/><circle cx="600" cy="600" r="100" fill="%23ffffff"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .cta-section p {
+            margin-bottom: var(--space-lg);
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: white;
+        }
+
+        /* ===== FOOTER - CONSISTENT WITH INDEX.HTML ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .footer-logo-main {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--accent-light);
+            font-weight: 500;
+            margin-top: 2px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition-normal);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--space-md);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== RESPONSIVE DESIGN - IMPROVED ===== */
+        @media (max-width: 1200px) {
+            .reports-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .privacy-points {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .page-hero {
+                padding: var(--space-xxl) 0 0 0;
+                min-height: calc(50vh - 80px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo-main {
+                font-size: 1.6rem;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            nav {
+                width: 100%;
+                order: 3;
+                margin-top: var(--space-sm);
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            nav ul li {
+                margin: 0;
+                margin-bottom: var(--space-xs);
+            }
+            
+            nav ul li a {
+                display: flex;
+                padding: var(--space-sm);
+                text-align: left;
+            }
+            
+            nav ul li:last-child {
+                margin-left: 0;
+                margin-top: var(--space-sm);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .privacy-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-logo {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .page-hero {
+                padding: var(--space-xl) 0 0 0;
+                min-height: calc(40vh - 80px);
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .logo-text {
+                align-items: flex-start;
+            }
+            
+            .upload-card {
+                padding: var(--space-lg);
+            }
+            
+            .file-upload-area {
+                padding: var(--space-lg);
+            }
+            
+            .report-type,
+            .privacy-point {
+                padding: var(--space-lg);
+            }
+        }
+
+        /* ===== ANIMATIONS - ENHANCED ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Aristoverse Wellness" class="logo-img">
+                    <div class="logo-text">
+                        <div class="logo-main">ARISTOVERSE</div>
+                        <div class="logo-subtitle">Infinite Possibilities. Intelligent Wellness.</div>
+                    </div>
+                </div>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="services.html"><i class="fas fa-brain"></i> Services</a></li>
+                        <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                        <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                        <li><a href="upload.html" class="active"><i class="fas fa-cloud-upload-alt"></i> Uploads</a></li>
+                        <li><a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I'd%20like%20to%20book%20a%20free%20consultation" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Book Consultation</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1 class="fade-in">Upload Your Health Reports</h1>
+                <p class="fade-in delay-1">Share your health data for personalized AI-driven analysis and wellness recommendations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-container">
+                <div class="upload-card fade-in">
+                    <div class="upload-instructions">
+                        <h3><i class="fas fa-info-circle"></i> How to Upload Your Reports</h3>
+                        <p>To provide you with the most accurate and personalized wellness recommendations, we analyze various health reports and data. Please follow these steps:</p>
+                        <ul>
+                            <li>Gather your recent health reports (blood tests, genetic tests, etc.)</li>
+                            <li>Ensure files are in PDF, JPG, or PNG format</li>
+                            <li>Fill out the form below with your information</li>
+                            <li>Upload your files using the drag-and-drop area</li>
+                            <li>Submit and we'll contact you within 24 hours</li>
+                        </ul>
+                    </div>
+
+                    <div class="upload-form">
+                        <form id="reportUploadForm">
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consultationType"><i class="fas fa-stethoscope"></i> Type of Consultation</label>
+                                <select id="consultationType" name="consultationType">
+                                    <option value="">Select a consultation type</option>
+                                    <option value="mental-clarity">Mental Clarity Coaching</option>
+                                    <option value="stress-modulation">Stress Modulation Therapy</option>
+                                    <option value="sleep-architecture">Sleep Architecture Design</option>
+                                    <option value="gut-coherence">Gut Coherence Counseling</option>
+                                    <option value="hormonal-rhythm">Hormonal Rhythm Reset</option>
+                                    <option value="neuroadaptive">Neuroadaptive Recovery Training</option>
+                                    <option value="cognitive-restoration">Cognitive Restoration Therapy</option>
+                                    <option value="emotional-regulation">Emotional Regulation Counseling</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="healthGoals"><i class="fas fa-bullseye"></i> Health Goals & Concerns</label>
+                                <textarea id="healthGoals" name="healthGoals" rows="4" placeholder="Please describe your primary health goals, concerns, or symptoms..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-file-upload"></i> Upload Your Reports</label>
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop your files here or click to browse</p>
+                                    <p class="text-small">Supported formats: PDF, JPG, PNG (Max 10MB per file)</p>
+                                    <input type="file" id="fileInput" class="file-input" multiple accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                                <div class="file-list" id="fileList"></div>
+                                <div class="upload-progress" id="uploadProgress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                    <p class="text-small" id="progressText">Uploading files...</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary btn-large">
+                                    <i class="fas fa-paper-plane"></i> Submit Reports for Analysis
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Reports -->
+    <section class="supported-reports">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supported Report Types</h2>
+                <p>We can analyze various health reports to create your personalized wellness protocol</p>
+            </div>
+            <div class="reports-grid">
+                <div class="report-type fade-in">
+                    <i class="fas fa-vial"></i>
+                    <h4>Blood Tests</h4>
+                    <p>Complete blood count, metabolic panels, hormone tests, vitamin levels, and inflammatory markers</p>
+                </div>
+                <div class="report-type fade-in delay-1">
+                    <i class="fas fa-dna"></i>
+                    <h4>Genetic Reports</h4>
+                    <p>DNA analysis from services like 23andMe, AncestryDNA, or specialized genetic testing</p>
+                </div>
+                <div class="report-type fade-in delay-2">
+                    <i class="fas fa-microscope"></i>
+                    <h4>Microbiome Analysis</h4>
+                    <p>Gut microbiome test results from companies like Viome, Thryve, or uBiome</p>
+                </div>
+                <div class="report-type fade-in delay-3">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Wearable Data</h4>
+                    <p>Sleep, activity, and heart rate data from devices like Oura, Whoop, or Apple Watch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section class="privacy-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Data Privacy & Security</h2>
+                <p>We take the security and confidentiality of your health information seriously</p>
+            </div>
+            <div class="privacy-content">
+                <div class="privacy-points">
+                    <div class="privacy-point fade-in">
+                        <i class="fas fa-lock"></i>
+                        <h4>Secure Encryption</h4>
+                        <p>All data is encrypted in transit and at rest using industry-standard protocols</p>
+                    </div>
+                    <div class="privacy-point fade-in delay-1">
+                        <i class="fas fa-user-shield"></i>
+                        <h4>HIPAA Compliant</h4>
+                        <p>We adhere to strict privacy standards to protect your personal health information</p>
+                    </div>
+                    <div class="privacy-point fade-in delay-2">
+                        <i class="fas fa-eye-slash"></i>
+                        <h4>Confidential Analysis</h4>
+                        <p>Your data is only accessible to our wellness team and is never shared without consent</p>
+                    </div>
+                </div>
+                <div class="text-center fade-in delay-3">
+                    <p>Have questions about data security? <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I%20have%20questions%20about%20data%20privacy" target="_blank">Contact our team</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="fade-in">Need Help Gathering Your Reports?</h2>
+                <p class="fade-in delay-1">Our wellness team can guide you on which tests would be most beneficial for your health goals</p>
+                <a href="https://wa.me/+919894595035?text=Hi%20Aristoverse,%20I%20need%20help%20gathering%20health%20reports%20for%20analysis" class="btn btn-large btn-light fade-in delay-2 pulse" target="_blank">
+                    <i class="fas fa-life-ring"></i> Get Guidance
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Aristoverse Wellness" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            <div class="footer-logo-main">ARISTOVERSE</div>
+                            <div class="footer-logo-subtitle">Infinite Possibilities. Intelligent Wellness.</div>
+                        </div>
+                    </div>
+                    <p>Precision health through biomastery, neuroscience, and AI-driven personalization.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="services.html"><i class="fas fa-brain"></i> Services</a></li>
+                        <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                        <li><a href="upload.html"><i class="fas fa-cloud-upload-alt"></i> Uploads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 98945 95035</p>
+                    <p><i class="fas fa-envelope"></i> Email: Support@Aristoverse.org</p>
+                    <p><i class="fas fa-clock"></i> Hours: Mon-Fri 9AM-6PM IST</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aristoverse Wellness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            this.textContent = nav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // File Upload Functionality
+        const fileInput = document.getElementById('fileInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileList = document.getElementById('fileList');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const form = document.getElementById('reportUploadForm');
+        
+        let uploadedFiles = [];
+        
+        // Click on upload area to trigger file input
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // Handle file selection
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+        
+        // Enhanced drag and drop functionality
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+        
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('dragover');
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        
+        // Handle selected files
+        function handleFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Check file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    showError(`File ${file.name} is too large. Maximum size is 10MB.`);
+                    continue;
+                }
+                
+                // Check file type
+                const validTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+                if (!validTypes.includes(file.type)) {
+                    showError(`File ${file.name} is not a supported format. Please upload PDF, JPG, or PNG files.`);
+                    continue;
+                }
+                
+                uploadedFiles.push(file);
+                displayFile(file);
+            }
+            
+            // Reset file input
+            fileInput.value = '';
+        }
+        
+        // Display file in the file list
+        function displayFile(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <div class="file-name">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <div>${file.name}</div>
+                        <div class="file-size">${formatFileSize(file.size)}</div>
+                    </div>
+                </div>
+                <div class="file-remove" data-name="${file.name}">
+                    <i class="fas fa-times"></i>
+                </div>
+            `;
+            
+            fileList.appendChild(fileItem);
+            
+            // Add remove functionality
+            const removeBtn = fileItem.querySelector('.file-remove');
+            removeBtn.addEventListener('click', () => {
+                removeFile(file.name);
+                fileItem.remove();
+            });
+        }
+        
+        // Remove file from uploaded files
+        function removeFile(fileName) {
+            uploadedFiles = uploadedFiles.filter(file => file.name !== fileName);
+        }
+        
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Show error message
+        function showError(message) {
+            // Create error notification
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'file-item shake';
+            errorDiv.style.background = 'var(--section-light)';
+            errorDiv.style.borderColor = 'var(--accent)';
+            errorDiv.innerHTML = `
+                <div class="file-name">
+                    <i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            
+            fileList.appendChild(errorDiv);
+            
+            // Remove error after 3 seconds
+            setTimeout(() => {
+                errorDiv.remove();
+            }, 3000);
+        }
+        
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (uploadedFiles.length === 0) {
+                showError('Please upload at least one health report.');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Show upload progress
+            uploadProgress.style.display = 'block';
+            
+            // Simulate file upload progress
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 5;
+                progressFill.style.width = `${progress}%`;
+                progressText.textContent = `Uploading files... ${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        // Show success message
+                        showSuccess('Thank you! Your reports have been submitted successfully. Our wellness team will review them and contact you within 24 hours.');
+                        
+                        // Reset form
+                        form.reset();
+                        fileList.innerHTML = '';
+                        uploadedFiles = [];
+                        uploadProgress.style.display = 'none';
+                        progressFill.style.width = '0%';
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 500);
+                }
+            }, 100);
+        });
+        
+        // Show success message
+        function showSuccess(message) {
+            // Create success notification
+            const successDiv = document.createElement('div');
+            successDiv.className = 'file-item';
+            successDiv.style.background = 'var(--section-light)';
+            successDiv.style.borderColor = 'var(--primary)';
+            successDiv.innerHTML = `
+                <div class="file-name">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            
+            fileList.appendChild(successDiv);
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check
+        fadeInOnScroll();
+
+        // Card interactions
+        const cards = document.querySelectorAll('.report-type, .privacy-point');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Form input enhancements
+        const formInputs = document.querySelectorAll('input, select, textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
